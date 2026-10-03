@@ -219,7 +219,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
   <div class="m-topbar-row2">
     <select class="m-period-select" id="mPeriodSelect" onchange="switchMonth(this.value)">
       <option value="all">📊 All Months — Combined View</option>
-      <option value="aug" selected>📅 August 2026 (Aug 1 – Aug 31)</option>
+      <option value="aug">📅 August 2026 (Aug 1 – Aug 31)</option>
+    <option value="sep" selected>📅 September 2026 (Sep 1 – Sep 30)</option>
     </select>
   </div>
 </div>
@@ -238,8 +239,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <span class="period-label">Report Period</span>
       <select class="period-select" id="desktopPeriodSelect" onchange="switchMonth(this.value)">
         <option value="all">📊 All Months</option>
-        <option value="aug" selected>📅 August 2026 (Aug 1 – Aug 31)</option>
-      </select>
+        <option value="aug">📅 August 2026 (Aug 1 – Aug 31)</option>
+      <option value="sep" selected>📅 September 2026 (Sep 1 – Sep 30)</option>
+    </select>
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section">Overview</div>
@@ -276,7 +278,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
         </div>
         <div class="kpi-card">
           <div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
-          <div class="kpi-card-body"><div class="kpi-meta">New Followers</div><div class="kpi-value" id="kpiFol">—</div><div class="kpi-footer"><span class="kpi-tag green" id="kpiFolTag">Total: 1,657</span><div class="kpi-spark-wrap"><div class="kpi-spark-label" id="sl3">—</div><canvas id="spark3"></canvas></div></div></div>
+          <div class="kpi-card-body"><div class="kpi-meta">New Followers</div><div class="kpi-value" id="kpiFol">—</div><div class="kpi-footer"><span class="kpi-tag green" id="kpiFolTag">Total: 1,696</span><div class="kpi-spark-wrap"><div class="kpi-spark-label" id="sl3">—</div><canvas id="spark3"></canvas></div></div></div>
         </div>
       </div>
     </div>
@@ -285,8 +287,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <div class="hb-top">
         <div class="hb-left">
           <div class="hb-eyebrow">Total Followers</div>
-          <div class="hb-number">1,657</div>
-          <div class="hb-sub">As of <span id="followersAsOf">Aug 31, 2026</span></div>
+          <div class="hb-number">1,696</div>
+          <div class="hb-sub">As of <span id="followersAsOf">Sep 30, 2026</span></div>
         </div>
         <div class="hb-stats">
           <div class="hb-stat"><div class="hb-stat-label">Impressions</div><div class="hb-stat-val" id="bImp">—</div><div class="hb-stat-sub" id="bImpS">—</div></div>
@@ -342,6 +344,29 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 // DATA — injected by Claude when building
 // ═══════════════════════════════════════
 const MONTHS = {
+  sep: {
+    label: "September 2026",
+    range: "Sep 1 – Sep 30, 2026",
+    labels: ["9/1", "9/2", "9/3", "9/4", "9/5", "9/6", "9/7", "9/8", "9/9", "9/10", "9/11", "9/12", "9/13", "9/14", "9/15", "9/16", "9/17", "9/18", "9/19", "9/20", "9/21", "9/22", "9/23", "9/24", "9/25", "9/26", "9/27", "9/28", "9/29", "9/30"],
+    impressions: [3004, 2337, 1143, 669, 472, 424, 362, 300, 268, 216, 232, 217, 285, 250, 116, 59, 205, 290, 148, 79, 90, 118, 79, 43, 1327, 1074, 596, 1503, 259, 136],
+    engagements: [49, 48, 22, 13, 7, 5, 8, 6, 6, 4, 2, 0, 4, 1, 4, 1, 2, 7, 1, 4, 2, 7, 2, 2, 64, 28, 12, 22, 8, 4],
+    followers: [13, 13, 7, 1, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 3, 4, 2, 0, 0, 0, 0, 0, 0, 3, 2, 3, 8, 4, 0],
+    totalImp: 16301, totalEng: 345, totalFol: 68,
+    peakDay: "Sep 1", peakVal: "3,004",
+    impTagClass: "neutral", impTagText: "📊 Quieter month",
+    audience: {
+      locations: [{name:"Dubai",pct:10.0},{name:"Mumbai Metropolitan Region",pct:6.0},{name:"Greater Bengaluru Area",pct:3.0},{name:"London Area, United Kingdom",pct:3.0},{name:"Greater Delhi Area",pct:2.0}],
+      seniority: [{name:"Senior",pct:26.0,color:"#6366F1"},{name:"Director",pct:17.0,color:"#10B981"},{name:"Entry",pct:15.0,color:"#F59E0B"},{name:"VP",pct:9.0,color:"#EF4444"},{name:"Manager",pct:8.0,color:"#8B5CF6"}],
+      industries: [{name:"Hospitality",pct:13.0},{name:"Architecture and Planning",pct:11.0},{name:"Construction",pct:7.0},{name:"IT Services and IT Consulting",pct:3.0},{name:"Design Services",pct:3.0}]
+    },
+    posts: [
+      {title:"LinkedIn Post · Sep 1, 2026",date:"Sep 1, 2026",imp:"5,732",badge:"green",url:"https://www.linkedin.com/posts/gazder_over-two-decades-of-designing-commercial-share-7496867368229490689-D3s4"},
+      {title:"LinkedIn Post · Sep 25, 2026",date:"Sep 25, 2026",imp:"4,663",badge:"indigo",url:"https://www.linkedin.com/posts/gazder_when-i-first-came-to-dubai-on-a-three-month-share-7509152744897757184-KOOh"},
+      {title:"LinkedIn Post · Aug 31, 2026",date:"Aug 31, 2026",imp:"3,116",badge:"indigo",url:"https://www.linkedin.com/posts/gazder_dubai-makes-you-think-bigger-spend-enough-share-7495913347721265152-j8iE"},
+      {title:"LinkedIn Post · Sep 17, 2026",date:"Sep 17, 2026",imp:"794",badge:"indigo",url:"https://www.linkedin.com/posts/gazder_i-have-traveled-to-133-countries-exactly-ugcPost-7506271591648038912-J8PV"},
+      {title:"LinkedIn Post · Aug 27, 2026",date:"Aug 27, 2026",imp:"647",badge:"indigo",url:"https://www.linkedin.com/posts/gazder_one-client-looked-at-my-aerospace-engineering-share-7495913195274944513-PxxU"}
+    ]
+  },
   aug: {
     label: "August 2026",
     range: "Aug 1 – Aug 31, 2026",
@@ -366,7 +391,7 @@ const MONTHS = {
     ]
   }
 };
-const DEFAULT_MONTH = 'aug';
+const DEFAULT_MONTH = 'sep';
 
 // ═══════════════════════════════════════
 // CHARTS
